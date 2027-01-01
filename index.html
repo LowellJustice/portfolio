@@ -88,6 +88,8 @@
     .embed { width: 100%; }
     .embed.bandcamp { display: flex; justify-content: center; }
     .embed.bandcamp iframe { border: 0; width: 350px; max-width: 100%; height: 470px; }
+    .embed.vertical { display: flex; justify-content: center; }
+    .embed.vertical video { height: min(72vh, 680px); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 4px; object-fit: cover; outline: none; }
     .embed.video { position: relative; aspect-ratio: 1856 / 954; background: #000; border-radius: 4px; overflow: hidden; }
     .embed.video video, .embed.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; outline: none; }
     .embed.poem {
@@ -129,6 +131,7 @@
       nav ul .hide-sm { display: none; }
       .work, .about-grid { grid-template-columns: 1fr; gap: 28px; }
       .portrait { max-height: 52vh; }
+      .embed.vertical video { height: 60vh; }
       .embed.poem { padding: 28px 24px; }
       .embed.poem p { font-size: 16px; }
     }
@@ -151,7 +154,6 @@
   <section class="panel" id="poetry">
     <div class="wrap work">
       <div class="reveal">
-        <div class="label">01</div>
         <h2>Poetry</h2>
         <p class="now">Latest: <em>Time Capsules</em></p>
         <a class="link" href="poetry/index.html">All poems →</a>
@@ -169,7 +171,6 @@
   <section class="panel" id="music">
     <div class="wrap work">
       <div class="reveal">
-        <div class="label">02</div>
         <h2>Music</h2>
         <p class="now">Latest: <em>The Moth Collector</em></p>
         <a class="link" href="music/index.html">All music →</a>
@@ -183,13 +184,12 @@
   <section class="panel" id="audiovisual">
     <div class="wrap work">
       <div class="reveal">
-        <div class="label">03</div>
         <h2>Audiovisual</h2>
-        <p class="now">Latest: <em>Radiance</em></p>
+        <p class="now">Latest: <em>Sanctuary</em></p>
         <a class="link" href="audiovisual/index.html">All audiovisual work →</a>
       </div>
-      <div class="embed video reveal">
-        <video src="audiovisual/radiance.mp4" poster="audiovisual/radiance-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Radiance by Lowell Justice"></video>
+      <div class="embed vertical reveal">
+        <video src="audiovisual/sanctuary.mp4" poster="audiovisual/sanctuary-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Sanctuary by Lowell Justice"></video>
       </div>
     </div>
   </section>
