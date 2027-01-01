@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lowell Justice</title>
+  <meta name="description" content="Lowell Justice — poet and musician.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lowell Justice">
+  <meta property="og:description" content="Lowell Justice — poet and musician.">
+  <meta property="og:url" content="https://lowelljustice.com/">
+  <meta property="og:image" content="https://lowelljustice.com/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lowelljustice.com/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --ink: #141414;
+      --muted: #6b6a66;
+      --line: #dddbd4;
+      --accent: #2f4bff;
+      --nav: 60px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      scroll-padding-top: var(--nav);
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter Tight", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; width: 100%; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: var(--nav);
+      background: rgba(246, 245, 241, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+    nav .name { font-weight: 600; letter-spacing: -0.01em; }
+    nav ul { list-style: none; display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
+    nav ul a:hover { color: var(--ink); }
+
+    /* Full-screen panels */
+    .panel {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: calc(var(--nav) + 40px) 0 48px;
+      display: flex; align-items: center;
+      scroll-snap-align: start;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Hero */
+    .hero h1 {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero .cue {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      font-size: 14px; color: var(--muted); animation: bob 2.4s ease-in-out infinite;
+    }
+    .hero { position: relative; }
+    @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+    /* Work panels */
+    .work { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: center; }
+    .label {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .work h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+    .work .now { margin-top: 18px; color: var(--muted); font-size: 16px; }
+    .work .now em { font-family: "Newsreader", Georgia, serif; color: var(--ink); font-size: 19px; }
+    .link {
+      display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 500;
+      border-bottom: 1px solid var(--ink);
+    }
+    .link:hover { color: var(--accent); border-color: var(--accent); }
+
+    .embed { width: 100%; }
+    .embed.bandcamp { display: flex; justify-content: center; }
+    .embed.bandcamp iframe { border: 0; width: 350px; max-width: 100%; height: 470px; }
+    .embed.video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
+    .embed.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .embed.poem {
+      background: #fff; border: 1px solid var(--line); border-radius: 4px;
+      padding: 44px 48px; font-family: "Newsreader", Georgia, serif;
+    }
+    .embed.poem h3 { font-family: "Inter Tight", sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+    .embed.poem .sec { display: block; margin-top: 22px; font-family: "Inter Tight", sans-serif; font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
+    .embed.poem p { font-size: 19px; line-height: 1.6; margin-top: 8px; }
+    .embed.poem .ln { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+    .embed.poem p + p { margin-top: 20px; }
+    .embed.poem a.more { display: inline-block; margin-top: 24px; font-family: "Inter Tight", sans-serif; font-size: 15px; color: var(--muted); }
+    .embed.poem a.more:hover { color: var(--ink); }
+
+    /* Contact */
+    .contact a.big {
+      font-size: clamp(26px, 4.5vw, 52px); font-weight: 500; letter-spacing: -0.03em;
+      border-bottom: 2px solid var(--ink);
+    }
+    .contact a.big:hover { color: var(--accent); border-color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 36px; color: var(--muted); }
+    .links a:hover { color: var(--ink); }
+    .contact footer { margin-top: 96px; font-size: 14px; color: var(--muted); }
+
+    /* Fade-in */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .hero .cue { animation: none; }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-snap-type: y proximity; }
+      nav ul { gap: 14px; font-size: 14px; }
+      nav ul .hide-sm { display: none; }
+      .work { grid-template-columns: 1fr; gap: 28px; }
+      .embed.poem { padding: 28px 24px; }
+      .embed.poem p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="name">Lowell Justice</a>
+      <ul>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#poetry">Poetry</a></li>
+        <li class="hide-sm"><a href="#audiovisual">Audiovisual</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="panel hero" id="top">
+    <div class="wrap">
+      <h1 class="reveal">Poet &amp; musician</h1>
+    </div>
+    <a class="cue" href="#music" aria-label="Scroll to work">↓</a>
+  </header>
+
+  <section class="panel" id="music">
+    <div class="wrap work">
+      <div class="reveal">
+        <div class="label">01</div>
+        <h2>Music</h2>
+        <p class="now">Latest: <em>The Moth Collector</em></p>
+        <a class="link" href="music/index.html">All music →</a>
+      </div>
+      <div class="embed bandcamp reveal">
+        <iframe src="https://bandcamp.com/EmbeddedPlayer/track=3681626510/size=large/bgcol=ffffff/linkcol=333333/tracklist=false/transparent=true/" title="The Moth Collector by Lowell Justice" loading="lazy" seamless><a href="https://lowelljustice.bandcamp.com/track/the-moth-collector">The Moth Collector by Lowell Justice</a></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="poetry">
+    <div class="wrap work">
+      <div class="reveal">
+        <div class="label">02</div>
+        <h2>Poetry</h2>
+        <p class="now">Latest: <em>Time Capsules</em></p>
+        <a class="link" href="poetry/index.html">All poems →</a>
+      </div>
+      <div class="embed poem reveal">
+        <h3>Time Capsules</h3>
+        <span class="sec">I.</span>
+        <p><span class="ln">The last few hundred years of human history</span><span class="ln">have revolved around pulling apart the human condition</span><span class="ln">while wishing for it to be whole. Oxymoronic death</span><span class="ln">for the imperial woodpecker and its nesting box.</span></p>
+        <p><span class="ln">Consider the stanza a sarcophagus: words</span><span class="ln">become gilded and permanent. Carved into</span><span class="ln">its walls an antelope leaps for a meal</span><span class="ln">but finds an army instead.</span></p>
+        <a class="more" href="poetry/time-capsules.html">Keep reading →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="audiovisual">
+    <div class="wrap work">
+      <div class="reveal">
+        <div class="label">03</div>
+        <h2>Audiovisual</h2>
+        <p class="now">Latest: <em>Radiance</em></p>
+        <a class="link" href="audiovisual/index.html">All audiovisual work →</a>
+      </div>
+      <div class="embed video reveal">
+        <iframe src="https://www.youtube-nocookie.com/embed/OBocthiYc8g?rel=0" title="Radiance by Lowell Justice" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel contact" id="contact">
+    <div class="wrap reveal">
+      <div class="label">Contact</div>
+      <a class="big" href="mailto:ljustice@wesleyan.edu">ljustice@wesleyan.edu</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/lowell-justice-31bb73266/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/lowelljusticecenter/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://lowelljustice.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+      </div>
+      <footer>© 2027 Lowell Justice</footer>
+    </div>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
