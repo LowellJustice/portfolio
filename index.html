@@ -27,7 +27,7 @@
       --muted: #6b6a66;
       --line: #dddbd4;
       --accent: #2f4bff;
-      --nav: 60px;
+      --nav: 64px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
@@ -54,7 +54,9 @@
       border-bottom: 1px solid var(--line);
     }
     nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+    nav .brand { display: flex; flex-direction: column; line-height: 1.2; }
     nav .name { font-weight: 600; letter-spacing: -0.01em; }
+    nav .tag { font-size: 13px; color: var(--muted); }
     nav ul { list-style: none; display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
     nav ul a:hover { color: var(--ink); }
 
@@ -67,20 +69,6 @@
       scroll-snap-align: start;
       border-bottom: 1px solid var(--line);
     }
-
-    /* Hero */
-    .hero h1 {
-      font-size: clamp(30px, 4.5vw, 48px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .hero .cue {
-      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-      font-size: 14px; color: var(--muted); animation: bob 2.4s ease-in-out infinite;
-    }
-    .hero { position: relative; }
-    @keyframes bob { 50% { transform: translate(-50%, 6px); } }
 
     /* Work panels */
     .work { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: center; }
@@ -100,8 +88,8 @@
     .embed { width: 100%; }
     .embed.bandcamp { display: flex; justify-content: center; }
     .embed.bandcamp iframe { border: 0; width: 350px; max-width: 100%; height: 470px; }
-    .embed.video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
-    .embed.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .embed.video { position: relative; aspect-ratio: 1856 / 954; background: #000; border-radius: 4px; overflow: hidden; }
+    .embed.video video, .embed.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; outline: none; }
     .embed.poem {
       background: #fff; border: 1px solid var(--line); border-radius: 4px;
       padding: 44px 48px; font-family: "Newsreader", Georgia, serif;
@@ -130,7 +118,6 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
-      .hero .cue { animation: none; }
     }
 
     @media (max-width: 760px) {
@@ -147,41 +134,20 @@
 
   <nav>
     <div class="wrap">
-      <a href="#top" class="name">Lowell Justice</a>
+      <a href="#poetry" class="brand"><span class="name">Lowell Justice</span><span class="tag">Poet &amp; musician</span></a>
       <ul>
-        <li><a href="#music">Music</a></li>
         <li><a href="#poetry">Poetry</a></li>
+        <li><a href="#music">Music</a></li>
         <li class="hide-sm"><a href="#audiovisual">Audiovisual</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <header class="panel hero" id="top">
-    <div class="wrap">
-      <h1 class="reveal">Poet &amp; musician</h1>
-    </div>
-    <a class="cue" href="#music" aria-label="Scroll to work">↓</a>
-  </header>
-
-  <section class="panel" id="music">
-    <div class="wrap work">
-      <div class="reveal">
-        <div class="label">01</div>
-        <h2>Music</h2>
-        <p class="now">Latest: <em>The Moth Collector</em></p>
-        <a class="link" href="music/index.html">All music →</a>
-      </div>
-      <div class="embed bandcamp reveal">
-        <iframe src="https://bandcamp.com/EmbeddedPlayer/track=3681626510/size=large/bgcol=ffffff/linkcol=333333/tracklist=false/transparent=true/" title="The Moth Collector by Lowell Justice" loading="lazy" seamless><a href="https://lowelljustice.bandcamp.com/track/the-moth-collector">The Moth Collector by Lowell Justice</a></iframe>
-      </div>
-    </div>
-  </section>
-
   <section class="panel" id="poetry">
     <div class="wrap work">
       <div class="reveal">
-        <div class="label">02</div>
+        <div class="label">01</div>
         <h2>Poetry</h2>
         <p class="now">Latest: <em>Time Capsules</em></p>
         <a class="link" href="poetry/index.html">All poems →</a>
@@ -196,6 +162,20 @@
     </div>
   </section>
 
+  <section class="panel" id="music">
+    <div class="wrap work">
+      <div class="reveal">
+        <div class="label">02</div>
+        <h2>Music</h2>
+        <p class="now">Latest: <em>The Moth Collector</em></p>
+        <a class="link" href="music/index.html">All music →</a>
+      </div>
+      <div class="embed bandcamp reveal">
+        <iframe src="https://bandcamp.com/EmbeddedPlayer/track=3681626510/size=large/bgcol=ffffff/linkcol=333333/tracklist=false/transparent=true/" title="The Moth Collector by Lowell Justice" loading="lazy" seamless><a href="https://lowelljustice.bandcamp.com/track/the-moth-collector">The Moth Collector by Lowell Justice</a></iframe>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="audiovisual">
     <div class="wrap work">
       <div class="reveal">
@@ -205,7 +185,7 @@
         <a class="link" href="audiovisual/index.html">All audiovisual work →</a>
       </div>
       <div class="embed video reveal">
-        <iframe src="https://www.youtube-nocookie.com/embed/OBocthiYc8g?rel=0" title="Radiance by Lowell Justice" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video src="audiovisual/radiance.mp4" poster="audiovisual/radiance-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Radiance by Lowell Justice"></video>
       </div>
     </div>
   </section>
